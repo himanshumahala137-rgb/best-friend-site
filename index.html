@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friend Forever 💙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#2196f3,#3f51b5,#673ab7,#00bcd4);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+position:relative;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+color:white;
+padding:20px;
+z-index:10;
+max-width:90%;
+}
+
+h1{
+font-size:3rem;
+text-shadow:0 0 15px white;
+animation:pulse 1.5s infinite;
+}
+
+.subtitle{
+margin-top:15px;
+font-size:1.2rem;
+line-height:1.6;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+.buttons{
+margin-top:35px;
+position:relative;
+height:100px;
+}
+
+button{
+padding:15px 35px;
+font-size:1.2rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+#yes{
+background:white;
+color:#2196f3;
+box-shadow:0 0 20px white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ffeb3b;
+color:black;
+position:absolute;
+left:180px;
+}
+
+.float{
+position:absolute;
+font-size:28px;
+animation:floatUp 8s linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+#celebration{
+display:none;
+font-size:2rem;
+font-weight:bold;
+text-align:center;
+color:white;
+text-shadow:0 0 15px white;
+}
+
+.msg{
+margin-top:20px;
+font-size:1.2rem;
+line-height:1.8;
+}
+
+@media(max-width:600px){
+h1{
+font-size:2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="question">
+
+<h1>💙 BEST FRIEND 💙<br>Will You Stay My Best Friend Forever? 🤝</h1>
+
+<p class="subtitle">
+A best friend is someone who makes life brighter,
+laughs louder and memories better. ✨💙
+</p>
+
+<div class="buttons">
+<button id="yes">YES 🤝</button>
+<button id="no">NO 😜</button>
+</div>
+
+</div>
+
+<div id="celebration">
+
+🎉 BEST FRIEND FOREVER 🎉
+
+<div style="margin-top:20px;">
+I KNEW YOU WOULD SAY YES 🤝💙
+</div>
+
+<div class="msg">
+Thank you for always being there. ✨<br>
+No matter where life takes us,<br>
+our friendship will always stay special. 💙
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function createItem(){
+const item=document.createElement("div");
+item.classList.add("float");
+
+const icons=["💙","🤝","✨","⭐","🦋","🎈"];
+
+item.innerHTML=
+icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+"vw";
+item.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},8000);
+}
+
+setInterval(createItem,300);
+
+const noBtn=document.getElementById("no");
+
+function moveButton(){
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-120);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("question").style.display="none";
+document.getElementById("celebration").style.display="block";
+
+for(let i=0;i<100;i++){
+setTimeout(createItem,i*40);
+}
+
+};
+
+</script>
+
+</body>
+</html>
